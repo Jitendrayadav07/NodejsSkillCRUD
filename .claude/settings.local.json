@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"require\\('./config/supabase'\\); require\\('./config/db'\\); require\\('./config/swagger'\\); require\\('./routes'\\); console.log\\('✓ all modules load'\\);\")",
+      "Bash(node -e \"require\\('./config/supabase'\\); require\\('./config/db'\\); require\\('./config/swagger'\\); require\\('./routes'\\); require\\('./controllers/SkillController'\\); require\\('./services/skillService'\\); require\\('./models/Skill'\\); console.log\\('✓ all modules load'\\);\")",
+      "Bash(npm run *)",
+      "Bash(node -e \"const S=require\\('./services/skillService'\\);S.listSkills\\({limit:5}\\).then\\(r=>{console.log\\('rows:',r.length\\);console.log\\(r.map\\(x=>\\({id:x.id,name:x.name,level:x.level}\\)\\)\\);process.exit\\(0\\)}\\).catch\\(e=>{console.error\\(e\\);process.exit\\(1\\)}\\)\")"
+    ]
+  }
+}
