@@ -1,6 +1,11 @@
 const swaggerJSDoc = require("swagger-jsdoc");
 const swaggerUi = require("swagger-ui-express");
 
+const basePath = "/api";
+const publicBaseUrl = process.env.PUBLIC_BASE_URL
+  ? `${process.env.PUBLIC_BASE_URL.replace(/\/$/, "")}${basePath}`
+  : basePath;
+
 const options = {
   definition: {
     openapi: "3.0.3",
@@ -9,7 +14,7 @@ const options = {
       version: "1.0.0",
       description: "Express 5 + Supabase (supabase-js + pg pool) REST API for Skill CRUD.",
     },
-    servers: [{ url: "/api", description: "API base path" }],
+    servers: [{ url: publicBaseUrl, description: "API base path" }],
     components: {
       securitySchemes: {
         bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
